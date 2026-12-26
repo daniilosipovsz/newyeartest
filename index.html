@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Поздравление с Новым годом и Рождеством">
+    <title>🎄 С Новым годом и Рождеством!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+</head>
+<body>
+
+    <!-- ============ ЗАГРУЗЧИК ============ -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-tree">🎄</div>
+            <h2>Загружаем волшебство...</h2>
+            <div class="loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- ============ ПРОГРЕСС СКРОЛЛА ============ -->
+    <div id="scroll-progress"></div>
+
+    <!-- ============ ФОНОВЫЕ СЛОИ ============ -->
+    <canvas id="stars-canvas"></canvas>
+    <canvas id="shooting-canvas"></canvas>
+    <div class="aurora">
+        <div class="aurora-band"></div>
+        <div class="aurora-band"></div>
+        <div class="aurora-band"></div>
+    </div>
+    <div id="snow-container"></div>
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="cursor-glow"></div>
+
+    <!-- ============ ВЕРХНЯЯ ПАНЕЛЬ ============ -->
+    <header class="topbar">
+        <div class="logo">🎄 Новый Год <span id="logo-year">2026</span></div>
+        <nav class="nav">
+            <a href="#hero">Главная</a>
+            <a href="#advent">Календарь</a>
+            <a href="#tree3d">3D-ёлка</a>
+            <a href="#wishes">Пожелания</a>
+            <a href="#game">Игра</a>
+            <a href="#wall">Стена</a>
+            <a href="#photobooth">Фото</a>
+            <a href="#letter">Письмо</a>
+        </nav>
+        <div class="controls">
+            <button id="theme-toggle" class="icon-btn" title="Тема">🌙</button>
+            <button id="music-toggle" class="icon-btn" title="Музыка (M)">🎵</button>
+            <button id="fireworks-toggle" class="icon-btn" title="Салют (F)">🎆</button>
+            <button id="snow-toggle" class="icon-btn active" title="Снег (S)">❄️</button>
+        </div>
+    </header>
+
+    <!-- ============ САНТА ============ -->
+    <div id="santa-sleigh" aria-hidden="true">
+        <div class="santa">🎅</div>
+        <div class="reindeer">🦌</div>
+        <div class="sleigh-trail">✦ ✦ ✦</div>
+    </div>
+
+    <main>
+
+        <!-- ============ HERO ============ -->
+        <section id="hero" class="hero">
+            <div class="hero-inner">
+                <p class="hero-eyebrow">✨ Волшебная ночь уже близко ✨</p>
+                <div class="clock-display">
+                    <span id="clock">--:--:--</span>
+                    <small id="clock-date"></small>
+                </div>
+                <h1 class="hero-title">
+                    <span class="line">С&nbsp;Новым</span>
+                    <span class="line gradient">годом!</span>
+                </h1>
+                <h2 class="hero-subtitle">и с Рождеством Христовым</h2>
+
+                <div class="tree-wrap">
+                    <div class="tree">
+                        <div class="tree-star">⭐</div>
+                        <div class="tree-tiers">
+                            <div class="tier t1"></div>
+                            <div class="tier t2"></div>
+                            <div class="tier t3"></div>
+                            <div class="tier t4"></div>
+                        </div>
+                        <div class="tree-trunk"></div>
+                        <div class="tree-lights">
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="tree-shadow"></div>
+                </div>
+
+                <div class="countdown">
+                    <h3>До Нового года осталось</h3>
+                    <div class="timer">
+                        <div class="time-box"><span id="days">00</span><small>дней</small></div>
+                        <div class="sep">:</div>
+                        <div class="time-box"><span id="hours">00</span><small>часов</small></div>
+                        <div class="sep">:</div>
+                        <div class="time-box"><span id="minutes">00</span><small>минут</small></div>
+                        <div class="sep">:</div>
+                        <div class="time-box"><span id="seconds">00</span><small>секунд</small></div>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#advent" class="btn btn-primary">📅 Открыть календарь</a>
+                    <a href="#wishes" class="btn btn-ghost">🎁 Пожелания</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ АДВЕНТ-КАЛЕНДАРЬ ============ -->
+        <section id="advent" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">📅 Адвент-календарь</p>
+                <h2 class="section-title">24 дня <span class="gradient">волшебства</span></h2>
+                <p class="section-desc">Открывай по одному окошку каждый день до Рождества</p>
+            </div>
+            <div id="advent-grid" class="advent-grid"></div>
+            <p class="advent-reset">
+                <button id="advent-reset" class="btn btn-ghost btn-sm">🔄 Сбросить календарь</button>
+            </p>
+        </section>
+
+        <!-- ============ 3D ЁЛКА ============ -->
+        <section id="tree3d" class="section section-dark">
+            <div class="section-header">
+                <p class="section-eyebrow">🎮 3D-сцена</p>
+                <h2 class="section-title">Ёлка в <span class="gradient">объёме</span></h2>
+                <p class="section-desc">Покрути мышкой — рассмотри со всех сторон ✨</p>
+            </div>
+            <div id="tree3d-container" class="tree3d-container"></div>
+        </section>
+
+        <!-- ============ ПОЖЕЛАНИЯ ============ -->
+        <section id="wishes" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">🎉 Пожелания</p>
+                <h2 class="section-title">Выбери своё <span class="gradient">настроение</span></h2>
+            </div>
+            <div class="wish-categories">
+                <button class="cat-btn active" data-cat="all">Все</button>
+                <button class="cat-btn" data-cat="love">❤️ Любовь</button>
+                <button class="cat-btn" data-cat="luck">🍀 Удача</button>
+                <button class="cat-btn" data-cat="money">💰 Достаток</button>
+                <button class="cat-btn" data-cat="health">💪 Здоровье</button>
+                <button class="cat-btn" data-cat="fun">🎉 Веселье</button>
+            </div>
+            <div class="wish-stage">
+                <div class="wish-card" id="wish-card">
+                    <div class="wish-icon">✨</div>
+                    <p class="wish-text" id="wish-text">Нажми на кнопку, чтобы получить пожелание!</p>
+                </div>
+                <button id="wish-btn" class="btn btn-primary btn-lg">🎁 Получить пожелание</button>
+            </div>
+        </section>
+
+        <!-- ============ MEMORY ИГРА ============ -->
+        <section id="game" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">🃏 Мини-игра</p>
+                <h2 class="section-title">Найди <span class="gradient">пары</span></h2>
+                <p class="section-desc">Ходы: <span id="game-moves">0</span> · Найдено: <span id="game-found">0</span>/8</p>
+            </div>
+            <div id="memory-grid" class="memory-grid"></div>
+            <p class="game-actions">
+                <button id="game-restart" class="btn btn-ghost">🔄 Новая игра</button>
+            </p>
+        </section>
+
+        <!-- ============ СТЕНА ЖЕЛАНИЙ ============ -->
+        <section id="wall" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">💬 Стена желаний</p>
+                <h2 class="section-title">Оставь своё <span class="gradient">пожелание</span></h2>
+                <p class="section-desc">Оно сохранится в твоём браузере</p>
+            </div>
+            <form id="wall-form" class="wall-form">
+                <input type="text" id="wall-name" placeholder="Твоё имя" maxlength="20" required>
+                <textarea id="wall-text" placeholder="Пожелание..." maxlength="140" rows="2" required></textarea>
+                <button type="submit" class="btn btn-primary">💌 Оставить</button>
+            </form>
+            <div id="wall-list" class="wall-list"></div>
+        </section>
+
+        <!-- ============ ФОТОБУДКА ============ -->
+        <section id="photobooth" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">📸 Фотобудка</p>
+                <h2 class="section-title">Сделай <span class="gradient">праздничное фото</span></h2>
+                <p class="section-desc">Разреши доступ к камере — и получи открытку!</p>
+            </div>
+            <div class="photobooth">
+                <div class="pb-stage">
+                    <video id="pb-video" autoplay playsinline muted></video>
+                    <div class="pb-frame">
+                        <span class="pb-corner tl">❄️</span>
+                        <span class="pb-corner tr">🎄</span>
+                        <span class="pb-corner bl">🎁</span>
+                        <span class="pb-corner br">⭐</span>
+                        <div class="pb-caption">С Новым годом!</div>
+                    </div>
+                    <canvas id="pb-canvas" style="display:none;"></canvas>
+                </div>
+                <div class="pb-controls">
+                    <button id="pb-start" class="btn btn-primary">📷 Включить камеру</button>
+                    <button id="pb-snap" class="btn btn-primary" disabled>📸 Сфотографировать</button>
+                    <button id="pb-download" class="btn btn-ghost" disabled>💾 Скачать</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ СНЕГОВИК ============ -->
+        <section id="snowman" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">⛄ Конструктор</p>
+                <h2 class="section-title">Собери <span class="gradient">снеговика</span></h2>
+                <p class="section-desc">Перетащи детали на снеговика</p>
+            </div>
+            <div class="snowman-builder">
+                <div class="sm-parts">
+                    <div class="sm-part" draggable="true" data-part="hat">🎩</div>
+                    <div class="sm-part" draggable="true" data-part="nose">🥕</div>
+                    <div class="sm-part" draggable="true" data-part="eyes">👀</div>
+                    <div class="sm-part" draggable="true" data-part="scarf">🧣</div>
+                    <div class="sm-part" draggable="true" data-part="arms">🦯</div>
+                    <div class="sm-part" draggable="true" data-part="buttons">⚫⚫⚫</div>
+                </div>
+                <div id="sm-stage" class="sm-stage">
+                    <div class="sm-body">
+                        <div class="sm-head"></div>
+                        <div class="sm-mid"></div>
+                        <div class="sm-base"></div>
+                        <div class="sm-slot" data-slot="hat"></div>
+                        <div class="sm-slot" data-slot="nose"></div>
+                        <div class="sm-slot" data-slot="eyes"></div>
+                        <div class="sm-slot" data-slot="scarf"></div>
+                        <div class="sm-slot" data-slot="arms"></div>
+                        <div class="sm-slot" data-slot="buttons"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="game-actions">
+                <button id="sm-reset" class="btn btn-ghost">🔄 Сбросить</button>
+            </p>
+        </section>
+
+        <!-- ============ ПИСЬМО ============ -->
+        <section id="letter" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">✉️ Письмо</p>
+                <h2 class="section-title">Напиши <span class="gradient">Деду Морозу</span></h2>
+            </div>
+            <form id="letter-form" class="letter-form">
+                <div class="form-row">
+                    <label>
+                        <span>Имя</span>
+                        <input type="text" id="letter-name" placeholder="Как тебя зовут?" required>
+                    </label>
+                    <label>
+                        <span>Возраст</span>
+                        <input type="number" id="letter-age" placeholder="Сколько тебе лет?" min="1" max="120">
+                    </label>
+                </div>
+                <label>
+                    <span>Твоё желание</span>
+                    <textarea id="letter-wish" rows="4" placeholder="Опиши своё самое заветное желание..." required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary btn-lg">📨 Отправить письмо</button>
+                <div id="letter-result" class="letter-result"></div>
+            </form>
+        </section>
+
+        <!-- ============ ГАЛЕРЕЯ ============ -->
+        <section id="gallery" class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">🖼️ Открытки</p>
+                <h2 class="section-title">Зимняя <span class="gradient">коллекция</span></h2>
+            </div>
+            <div class="gallery">
+                <div class="card">
+                    <div class="card-art art-1">❄️</div>
+                    <h4>Снежная сказка</h4>
+                    <p>Пусть зима будет мягкой и волшебной</p>
+                </div>
+                <div class="card">
+                    <div class="card-art art-2">🎄</div>
+                    <h4>Ёлка-красавица</h4>
+                    <p>Ярких огней и тёплых вечеров</p>
+                </div>
+                <div class="card">
+                    <div class="card-art art-3">🎁</div>
+                    <h4>Подарки</h4>
+                    <p>Пусть сбудутся все мечты</p>
+                </div>
+                <div class="card">
+                    <div class="card-art art-4">🕯️</div>
+                    <h4>Рождественский вечер</h4>
+                    <p>Мира, света и спокойствия</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ ПОДВАЛ ============ -->
+    <footer class="footer">
+        <p>🎄 Сделано с любовью к празднику · <span id="year"></span></p>
+        <p class="footer-sub">Клавиши: <kbd>M</kbd> музыка · <kbd>F</kbd> салют · <kbd>S</kbd> снег · <kbd>A</kbd> календарь</p>
+        <p class="footer-sub">🥚 Попробуй ввести «santa» или Konami-код 😉</p>
+    </footer>
+
+    <!-- ============ МУЗЫКАЛЬНЫЙ ВИДЖЕТ ============ -->
+    <div id="music-widget" class="music-widget">
+        <div class="music-note">🎵</div>
+        <div class="music-info">
+            <span class="music-title">Jingle Bells</span>
+            <div class="music-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
